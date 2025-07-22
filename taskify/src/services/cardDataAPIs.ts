@@ -6,6 +6,5 @@ export async function getCardDatas() {
         throw new Error(response.statusText);
     }
     const data: CardListDataType[] = await response.json();
-    console.log(data);
     return data;
 }
