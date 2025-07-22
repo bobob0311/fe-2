@@ -5,12 +5,11 @@ import styled from '@emotion/styled';
 import ShowCardContent from './ShowCardContent.tsx';
 import editIcon from '../../assets/icons/edit.svg';
 import closeIcon from '../../assets/icons/closed.svg';
+import type { CardDataType } from '../../types/cardDataType';
 
 interface PropsState {
     cardData: CardDataType;
 }
-
-import type { CardDataType } from '../../types/cardDataType';
 
 const CardWrapper = styled.div(({ theme }) => ({
     width: '290px',

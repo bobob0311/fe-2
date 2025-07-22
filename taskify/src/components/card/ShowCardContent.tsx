@@ -1,7 +1,6 @@
 import styled from '@emotion/styled';
 import { theme } from '../../theme/theme'; // ← .ts 확장자 생략
 import type { CardDataType } from '../../types/cardDataType';
-import type { JSX } from 'react';
 
 /** 글자 스타일 전용 props */
 interface TypographyProps {
@@ -31,24 +30,20 @@ const Paragraph = styled.p<TypographyProps>`
     color: ${({ color }) => color};
 `;
 
-const { displayBold14, displayMedium14, displayMedium12 } = theme.typography;
+// const { displayMedium14, displayMedium12 } = theme.typography;
 
-function ShowCardContent({
-    title,
-    content,
-    author,
-}: CardDataType): JSX.Element {
+function ShowCardContent({ title, content, author }: CardDataType) {
     return (
         <CardContentWrapper>
-            <H2 {...displayBold14}>{title}</H2>
+            <H2>{title}</H2>
             <Paragraph
-                {...displayMedium14}
+                {...theme.typography.displayMedium14}
                 color={theme.semantic['text-default']}
             >
                 {content}
             </Paragraph>
             <Paragraph
-                {...displayMedium12}
+                {...theme.typography.displayMedium12}
                 color={theme.semantic['text-weak']}
             >{`author by ${author}`}</Paragraph>
         </CardContentWrapper>
