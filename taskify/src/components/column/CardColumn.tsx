@@ -1,11 +1,10 @@
-import type { CardListDataType } from '../../types/cardDataType';
 import CardListHeader from './CardListHeader.tsx';
 import CardList from './CardList.tsx';
 import styled from '@emotion/styled';
+import {useFetchCardListData} from "../../hooks/useFetchCardListData.ts";
+import {useState} from "react";
+import {AddCard} from "../card/ChangeCard.tsx";
 
-interface PropsState {
-    cardListData: CardListDataType[];
-}
 
 const ColumnWrapper = styled.div`
     display: flex;
@@ -13,18 +12,31 @@ const ColumnWrapper = styled.div`
     padding: 10px;
 `;
 
-export default function CardColumn({ cardListData }: PropsState) {
+export default function CardColumn() {
+    const {cardListData, setCardListData} = useFetchCardListData();
+
+    const [isAddCardColumnIndex, setIsAddCardColumnIndex] = useState<number | null>(null);
+
+    if(cardListData == null) return <div>Loading...</div>;
+
+    const addCard = (columnIndex: number) => {
+        setIsAddCardColumnIndex(columnIndex);
+    }
+
     return (
         <ColumnWrapper>
-            {cardListData.map((group) => (
+            {cardListData.map((group,idx) => (
                 <div key={group.subTitle}>
                     <CardListHeader
+                        onAddClick={() => addCard(idx)}
                         subTitle={group.subTitle}
                         length={group.items.length}
                     />
-                    <CardList cardListData={group.items} />
+                    {Boolean(isAddCardColumnIndex == idx) && <AddCard/>}
+                    <CardList cardListData={group.items}/>
                 </div>
             ))}
         </ColumnWrapper>
+
     );
 }
