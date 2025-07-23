@@ -27,15 +27,23 @@ const CardWrapper = styled.div(({ theme }) => ({
     backgroundColor: theme.semantic['surface-default'],
     boxShadow: theme.shadow.normal,
     borderRadius: theme.radius['medium'],
+    marginBottom: '10px',
 }));
 
-const InputTitle = styled.input(({ theme }) => ({
-    ...theme.typography.displayBold14,
-    color: theme.semantic['text-strong'],
-    width: '85%',
-    marginTop: '10px',
-    border: 'none',
-}));
+const InputTitle = styled.input(({ theme }) => `
+  ${theme.typography.displayBold14};
+  color: ${theme.semantic['text-strong']};
+  width: 85%;
+  margin-top: 10px;
+  border: none;
+
+  &::placeholder {
+    line-height: ${theme.typography.displayBold14.lineHeight};
+    font-size: ${theme.typography.displayBold14.fontSize};
+    font-weight: ${theme.typography.displayBold14.fontWeight};
+    color: ${theme.semantic['text-strong']};
+  }
+`);
 
 const InputContent = styled.input(({ theme }) => ({
     ...theme.typography.displayMedium14,
@@ -76,8 +84,8 @@ function ChangeCard(props: ChangeCardProps) {
     // 수정 중인건지 추가중인건지
     return (
         <CardWrapper>
-            <InputTitle type='text' defaultValue={title} ref={titleRef} />
-            <InputContent type='text' defaultValue={content} ref={contentRef} />
+            <InputTitle placeholder="제목을 입력하세요" type='text' defaultValue={title} ref={titleRef} />
+            <InputContent placeholder="내용을 입력하세요" type='text' defaultValue={content} ref={contentRef} />
             <ButtonWrapper>
                 <button>취소</button>
                 <button onClick={summitHandler}>
