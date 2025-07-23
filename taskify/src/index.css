@@ -1,0 +1,32 @@
+:root {
+    --font-weight-bold: 700;
+    --font-weight-medium: 500;
+
+    --font-size-xl: 24px;
+    --font-size-l: 16px;
+    --font-size-m: 14px;
+    --font-size-s: 12px;
+    --font-size-xs: 9px;
+
+    --line-height-auto: auto;
+
+    /* Grayscale */
+    --grayscale-50: #FEFEFE;
+    --grayscale-100: #F7F7FC;
+    --grayscale-200: #EFF0F6;
+    --grayscale-300: #D9DBE9;
+    --grayscale-400: #BEC1D5;
+    --grayscale-500: #A0A3BD;
+    --grayscale-600: #6E7191;
+    --grayscale-700: #4E4B66;
+    --grayscale-800: #2A2A44;
+    --grayscale-900: #14142B;
+
+    /* Accent */
+    --accent-blue: #007AFF;
+    --accent-red: #FF3B30;
+}
+
+main{
+    padding: 30px 30px;
+}
