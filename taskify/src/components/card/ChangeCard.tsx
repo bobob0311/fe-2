@@ -6,13 +6,22 @@ interface ChangeCardProps {
     title?: string;
     content?: string;
     isEdit: boolean;
-    summitHandler: () => void;
+    summitHandler: (newCard:AddCardProps) => void;
 }
 
 interface EditCardProps {
     id?: string;
     title?: string;
     content?: string;
+    author?: string;
+    onEditCard: (updatedCard: AddCardProps) => void;
+}
+
+interface AddCardProps {
+    id:string;
+    title:string;
+    content:string;
+    author: string;
 }
 
 const CardWrapper = styled.div(({ theme }) => ({
@@ -81,6 +90,17 @@ function ChangeCard(props: ChangeCardProps) {
     const { title, content, isEdit, summitHandler } = props;
     const titleRef = useRef<HTMLInputElement | null>(null);
     const contentRef = useRef<HTMLInputElement | null>(null);
+
+    const submitNewCard =()=>{
+        const newCard={
+            id: props.id || crypto.randomUUID(),
+            title: titleRef.current?.value || '',
+            content: contentRef.current?.value || '',
+            author: 'web',
+        }
+        summitHandler(newCard);
+    }
+
     // 수정 중인건지 추가중인건지
     return (
         <CardWrapper>
@@ -88,7 +108,7 @@ function ChangeCard(props: ChangeCardProps) {
             <InputContent placeholder="내용을 입력하세요" type='text' defaultValue={content} ref={contentRef} />
             <ButtonWrapper>
                 <button>취소</button>
-                <button onClick={summitHandler}>
+                <button onClick={submitNewCard}>
                     {isEdit ? '저장' : '등록'}
                 </button>
             </ButtonWrapper>
@@ -97,10 +117,11 @@ function ChangeCard(props: ChangeCardProps) {
 }
 
 export function EditCard(props: EditCardProps) {
-    const { id, title, content } = props;
+    const { id, title, content, onEditCard } = props;
 
-    const summitHandler = () => {
+    const summitHandler = (updatedCard:AddCardProps) => {
         // 데이터를 수정하는 로직을 여기에 작성
+        onEditCard(updatedCard);
     };
 
     return (
@@ -109,15 +130,16 @@ export function EditCard(props: EditCardProps) {
             title={title}
             content={content}
             isEdit={true}
-            summitHandler={summitHandler}
+            summitHandler={(updatedCard)=> summitHandler(updatedCard)}
         />
     );
 }
 
-export function AddCard() {
-    const summitHandler = () => {
+export function AddCard({onAdd}: { onAdd: (newCard:AddCardProps) => void }) {
+    const summitHandler = (newCard:AddCardProps) => {
         // 새로운 카드를 추가하는 로직을 여기에 작성
+        onAdd(newCard);
     };
 
-    return <ChangeCard isEdit={false} summitHandler={summitHandler} />;
+    return <ChangeCard isEdit={false} summitHandler={(newCard:AddCardProps)=>summitHandler(newCard)} />;
 }
