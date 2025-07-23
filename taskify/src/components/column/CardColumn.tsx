@@ -96,6 +96,7 @@ export default function CardColumn() {
                     {Boolean(isAddCardColumnIndex == idx) &&
                         <AddCard
                             onAdd={(newCard)=> handleAddCard(group.subTitle, newCard)}
+                            onCardCancel={() => setIsAddCardColumnIndex(null)}
                         />
                     }
                     <CardList

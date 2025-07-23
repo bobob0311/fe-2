@@ -7,6 +7,7 @@ interface ChangeCardProps {
     content?: string;
     isEdit: boolean;
     summitHandler: (newCard:AddCardProps) => void;
+    onCancelBtnClick: () => void;
 }
 
 interface EditCardProps {
@@ -15,6 +16,7 @@ interface EditCardProps {
     content?: string;
     author?: string;
     onEditCard: (updatedCard: AddCardProps) => void;
+    onCancelBtnClick: () => void;
 }
 
 interface AddCardProps {
@@ -87,7 +89,7 @@ const ButtonWrapper = styled.div(({ theme }) => ({
 }));
 
 function ChangeCard(props: ChangeCardProps) {
-    const { title, content, isEdit, summitHandler } = props;
+    const { title, content, isEdit, summitHandler,onCancelBtnClick } = props;
     const titleRef = useRef<HTMLInputElement | null>(null);
     const contentRef = useRef<HTMLInputElement | null>(null);
 
@@ -107,7 +109,7 @@ function ChangeCard(props: ChangeCardProps) {
             <InputTitle placeholder="제목을 입력하세요" type='text' defaultValue={title} ref={titleRef} />
             <InputContent placeholder="내용을 입력하세요" type='text' defaultValue={content} ref={contentRef} />
             <ButtonWrapper>
-                <button>취소</button>
+                <button onClick={onCancelBtnClick}>취소</button>
                 <button onClick={submitNewCard}>
                     {isEdit ? '저장' : '등록'}
                 </button>
@@ -117,7 +119,7 @@ function ChangeCard(props: ChangeCardProps) {
 }
 
 export function EditCard(props: EditCardProps) {
-    const { id, title, content, onEditCard } = props;
+    const { id, title, content, onEditCard, onCancelBtnClick } = props;
 
     const summitHandler = (updatedCard:AddCardProps) => {
         // 데이터를 수정하는 로직을 여기에 작성
@@ -131,15 +133,20 @@ export function EditCard(props: EditCardProps) {
             content={content}
             isEdit={true}
             summitHandler={(updatedCard)=> summitHandler(updatedCard)}
+            onCancelBtnClick={()=>onCancelBtnClick()}
         />
     );
 }
 
-export function AddCard({onAdd}: { onAdd: (newCard:AddCardProps) => void }) {
+export function AddCard({onAdd,onCardCancel}: { onAdd: (newCard:AddCardProps) => void , onCardCancel: () => void}) {
     const summitHandler = (newCard:AddCardProps) => {
         // 새로운 카드를 추가하는 로직을 여기에 작성
         onAdd(newCard);
     };
 
-    return <ChangeCard isEdit={false} summitHandler={(newCard:AddCardProps)=>summitHandler(newCard)} />;
+    return <ChangeCard
+        isEdit={false}
+        summitHandler={(newCard:AddCardProps)=>summitHandler(newCard)}
+        onCancelBtnClick={() => onCardCancel()}
+    />;
 }

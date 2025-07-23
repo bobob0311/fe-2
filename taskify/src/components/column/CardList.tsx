@@ -33,7 +33,7 @@ export default function CardList(props: PropsState) {
                             onEditCard(updatedCard);
                             setEditCardId(null);
                         }}
-
+                        onCancelBtnClick={()=> setEditCardId(null)}
                     />
                     :<ShowCard
                         cardData={item}
