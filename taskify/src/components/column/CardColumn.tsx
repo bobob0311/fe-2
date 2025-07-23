@@ -23,6 +23,21 @@ export default function CardColumn() {
         setIsAddCardColumnIndex(columnIndex);
     }
 
+    const handleRemoveCard = (columnSubTitle: string, cardId: string) => {
+        setCardListData((prevData) => {
+            if(!prevData) return null;
+            return prevData.map((group) => {
+                if (group.subTitle === columnSubTitle) {
+                    return {
+                        ...group,
+                        items: group.items.filter(item => item.id !== cardId)
+                    };
+                }
+                return group;
+            });
+        });
+    }
+
     return (
         <ColumnWrapper>
             {cardListData.map((group,idx) => (
@@ -33,7 +48,7 @@ export default function CardColumn() {
                         length={group.items.length}
                     />
                     {Boolean(isAddCardColumnIndex == idx) && <AddCard/>}
-                    <CardList cardListData={group.items}/>
+                    <CardList cardListData={group.items} onRemove={(cardId:string) => handleRemoveCard(group.subTitle, cardId)}/>
                 </div>
             ))}
         </ColumnWrapper>

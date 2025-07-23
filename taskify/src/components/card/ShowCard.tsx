@@ -10,6 +10,7 @@ import type { CardDataType } from '../../types/cardDataType';
 interface PropsState {
     cardData: CardDataType;
     onEdit: () => void;
+    onRemove: () => void;
 }
 
 const CardWrapper = styled.div(({ theme }) => ({
@@ -48,7 +49,7 @@ const Button = styled.button`
 `;
 
 export default function ShowCard(props: PropsState) {
-    const { cardData,onEdit } = props;
+    const { cardData,onEdit, onRemove } = props;
 
     return (
         <CardWrapper>
@@ -57,7 +58,7 @@ export default function ShowCard(props: PropsState) {
                 <Button onClick={onEdit}>
                     <img src={editIcon} alt='' />
                 </Button>
-                <Button>
+                <Button onClick={onRemove}>
                     <img src={closeIcon} alt='' />
                 </Button>
             </ButtonWrapper>
