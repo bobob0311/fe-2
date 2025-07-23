@@ -19,7 +19,7 @@ const CardContentWrapper = styled.div`
 
 const H2 = styled.h2(({ theme }) => ({
     ...theme.typography.displayBold14,
-    color: theme.semantic['text-default'],
+    color: theme.semantic['text-strong'],
 }));
 
 const Paragraph = styled.p<TypographyProps>`
