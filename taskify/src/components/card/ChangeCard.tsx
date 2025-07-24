@@ -1,12 +1,13 @@
 import styled from '@emotion/styled';
 import { useRef } from 'react';
+import type {CardDataType} from "../../types/cardDataType";
 
 interface ChangeCardProps {
     id?: string;
     title?: string;
     content?: string;
     isEdit: boolean;
-    summitHandler: (newCard:AddCardProps) => void;
+    summitHandler: (newCard:CardDataType) => void;
     onCancelBtnClick: () => void;
 }
 
@@ -15,15 +16,8 @@ interface EditCardProps {
     title?: string;
     content?: string;
     author?: string;
-    onEditCard: (updatedCard: AddCardProps) => void;
+    onEditCard: (updatedCard: CardDataType) => void;
     onCancelBtnClick: () => void;
-}
-
-interface AddCardProps {
-    id:string;
-    title:string;
-    content:string;
-    author: string;
 }
 
 const CardWrapper = styled.div(({ theme }) => ({
@@ -121,7 +115,7 @@ function ChangeCard(props: ChangeCardProps) {
 export function EditCard(props: EditCardProps) {
     const { id, title, content, onEditCard, onCancelBtnClick } = props;
 
-    const summitHandler = (updatedCard:AddCardProps) => {
+    const summitHandler = (updatedCard:CardDataType) => {
         // 데이터를 수정하는 로직을 여기에 작성
         onEditCard(updatedCard);
     };
@@ -138,15 +132,15 @@ export function EditCard(props: EditCardProps) {
     );
 }
 
-export function AddCard({onAdd,onCardCancel}: { onAdd: (newCard:AddCardProps) => void , onCardCancel: () => void}) {
-    const summitHandler = (newCard:AddCardProps) => {
+export function AddCard({onAdd,onCardCancel}: { onAdd: (newCard:CardDataType) => void , onCardCancel: () => void}) {
+    const summitHandler = (newCard:CardDataType) => {
         // 새로운 카드를 추가하는 로직을 여기에 작성
         onAdd(newCard);
     };
 
     return <ChangeCard
         isEdit={false}
-        summitHandler={(newCard:AddCardProps)=>summitHandler(newCard)}
+        summitHandler={(newCard:CardDataType)=>summitHandler(newCard)}
         onCancelBtnClick={() => onCardCancel()}
     />;
 }

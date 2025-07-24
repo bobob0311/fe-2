@@ -3,8 +3,7 @@ export interface CardDataType {
     title: string;
     content: string;
     author: string;
-    createdAt: string;
-    order: number;
+    createdAt?: string;
 }
 
 export interface CardListDataType {

@@ -6,12 +6,6 @@ import {useRef, useState} from "react";
 import {AddCard} from "../card/ChangeCard.tsx";
 import type {CardDataType} from "../../types/cardDataType";
 
-interface AddCardProps {
-    id:string;
-    title:string;
-    content:string;
-    author: string;
-}
 
 const ColumnWrapper = styled.div`
     display: flex;
@@ -32,13 +26,6 @@ export default function CardColumn() {
         const newCardListData = JSON.parse(JSON.stringify(cardListData));
 
         if( sourceSubTitle === targetSubTitle && sourceIdx === targetIdx) return;
-
-        console.log("sourceSubTitle", sourceSubTitle);
-        console.log("sourceIdx", sourceIdx);
-        console.log("targetSubTitle", targetSubTitle);
-        console.log("targetIdx", targetIdx);
-
-        // **** 카드가 드래그되면 idx가 바뀌지 않는 문제가 발생함 **** //
 
         if( sourceSubTitle === targetSubTitle) {
             const group = newCardListData.find(group => group.subTitle === targetSubTitle);
@@ -128,7 +115,7 @@ export default function CardColumn() {
         setIsAddCardColumnIndex(null);
     }
 
-    const handleEditCard = (columnSubTitle: string, updatedCard:AddCardProps) => {
+    const handleEditCard = (columnSubTitle: string, updatedCard:CardDataType) => {
         setCardListData((prevData) => {
             if (!prevData) return null;
             return prevData.map((group) => {

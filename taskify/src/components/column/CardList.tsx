@@ -9,16 +9,8 @@ interface PropsState {
     handleCardChange: () => void;
     cardListData: CardDataType[];
     onRemove: (cardId: string) => void;
-    onEditCard: (updatedCard:AddCardProps) => void;
+    onEditCard: (updatedCard:CardDataType) => void;
 }
-
-interface AddCardProps {
-    id:string;
-    title:string;
-    content:string;
-    author: string;
-}
-
 
 export default function CardList(props: PropsState) {
     const { draggingCardRef,draggedCardRef,handleCardChange, cardListData , onRemove, onEditCard } = props;
