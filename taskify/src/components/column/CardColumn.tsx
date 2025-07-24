@@ -5,6 +5,7 @@ import {useFetchCardListData} from "../../hooks/useFetchCardListData.ts";
 import {useRef, useState} from "react";
 import {AddCard} from "../card/ChangeCard.tsx";
 import type {CardDataType} from "../../types/cardDataType";
+import {cardHandler,getSourceCardIdx} from "./utils.ts";
 
 
 const ColumnWrapper = styled.div`
@@ -13,6 +14,7 @@ const ColumnWrapper = styled.div`
     padding: 10px;
 `;
 
+
 export default function CardColumn() {
     const {cardListData, setCardListData} = useFetchCardListData();
 
@@ -20,117 +22,37 @@ export default function CardColumn() {
     const draggingCardRef = useRef<CardDataType | null>(null);
     const targetCardRef = useRef<CardDataType | null>(null);
 
-    const handleCardChange = (targetIdx,targetSubTitle) => {
+    const handleChangeCard = (targetIdx:number,targetSubTitle:string) => {
+        if(!draggingCardRef || !cardListData) return;
+
         const {sourceIdx, sourceSubTitle} = getSourceCardIdx(draggingCardRef,cardListData);
 
-        const newCardListData = JSON.parse(JSON.stringify(cardListData));
-
-        if( sourceSubTitle === targetSubTitle && sourceIdx === targetIdx) return;
-
-        if( sourceSubTitle === targetSubTitle) {
-            const group = newCardListData.find(group => group.subTitle === targetSubTitle);
-
-            if (sourceIdx <= targetIdx) {
-                // 아래로 드래그하는 경우
-
-                group.items.splice(targetIdx+1, 0, group.items[sourceIdx]);
-                group.items.splice(sourceIdx, 1);
-                targetCardRef.current = null;
-                setCardListData(newCardListData);
-            }else{
-                // 위로 드래그하는 경우
-                if(targetIdx===0)targetIdx=1;
-
-                group.items.splice(targetIdx-1, 0, group.items[sourceIdx]);
-                group.items.splice(sourceIdx+1, 1);
-
-                targetCardRef.current = null;
-                setCardListData(newCardListData);
-            }
-
-        }
+        const newCardListData = cardHandler.changeCard(targetIdx, targetSubTitle, sourceIdx, sourceSubTitle, cardListData);
+        targetCardRef.current = null;
+        setCardListData(newCardListData);
     }
 
-    const getSourceCardIdx=(draggingCardRef, cardListData)=>{
-        if (!draggingCardRef.current) {
-            return { sourceIdx: -1, sourceSubTitle: '' };
-        }
-
-        const dragId = draggingCardRef.current.id;
-
-        for (const group of cardListData) {
-            for (let idx = 0; idx < group.items.length; idx++) {
-                const item = group.items[idx];
-                if (item.id === dragId) {
-                    return { sourceIdx: idx, sourceSubTitle: group.subTitle };
-                }
-            }
-        }
-
-        return { sourceIdx: -1, sourceSubTitle: '' };
+    const handleRemoveCard = (columnSubTitle: string, cardId: string ) => {
+        const removedCard = cardHandler.removeCard(columnSubTitle,cardId,cardListData);
+        setCardListData(removedCard);
     }
-    getSourceCardIdx(draggingCardRef, cardListData);
 
+    const handleAddCard = (columnSubTitle: string, newCard: CardDataType) => {
+        const addedCardListData = cardHandler.addCard(columnSubTitle, newCard, cardListData);
+        setCardListData(addedCardListData);
+        setIsAddCardColumnIndex(null);
+    }
 
-    if(cardListData == null) return <div>Loading...</div>;
+    const handleEditCard = (columnSubTitle: string, updatedCard: CardDataType) => {
+        const editedCardListData = cardHandler.editCard(columnSubTitle, updatedCard, cardListData);
+        setCardListData(editedCardListData);
+    }
 
     const addAddCard = (columnIndex: number) => {
         setIsAddCardColumnIndex(columnIndex);
     }
 
-    const handleRemoveCard = (columnSubTitle: string, cardId: string) => {
-        setCardListData((prevData) => {
-            if(!prevData) return null;
-            return prevData.map((group) => {
-                if (group.subTitle === columnSubTitle) {
-                    return {
-                        ...group,
-                        items: group.items.filter(item => item.id !== cardId)
-                    };
-                }
-                return group;
-            });
-        });
-    }
-
-    const handleAddCard = (columnSubTitle: string, newCard: { id: string; title: string; content: string; author: string }) => {
-        const newCardWithOtherFields = {
-            ...newCard,
-            createdAt: new Date().toISOString(),
-            order: 1,
-        }
-
-        setCardListData((prevData) => {
-            if (!prevData) return null;
-            return prevData.map((group) => {
-                if (group.subTitle === columnSubTitle) {
-                    return {
-                        ...group,
-                        items: [...group.items, newCardWithOtherFields]
-                    };
-                }
-                return group;
-            });
-        });
-        setIsAddCardColumnIndex(null);
-    }
-
-    const handleEditCard = (columnSubTitle: string, updatedCard:CardDataType) => {
-        setCardListData((prevData) => {
-            if (!prevData) return null;
-            return prevData.map((group) => {
-                if (group.subTitle === columnSubTitle) {
-                    return {
-                        ...group,
-                        items: group.items.map(item =>
-                            item.id === updatedCard.id ? { ...item, ...updatedCard } : item
-                        )
-                    };
-                }
-                return group;
-            });
-        });
-    }
+    if(cardListData == null) return <div>Loading...</div>;
 
     return (
         <ColumnWrapper>
@@ -150,7 +72,7 @@ export default function CardColumn() {
                     <CardList
                         draggingCardRef={draggingCardRef}
                         draggedCardRef={targetCardRef}
-                        handleCardChange={(idx) => handleCardChange(idx,group.subTitle)}
+                        handleCardChange={(idx:number) => handleChangeCard(idx,group.subTitle)}
                         cardListData={group.items}
                         onRemove={(cardId:string) => handleRemoveCard(group.subTitle, cardId)}
                         onEditCard={(updatedCard) => handleEditCard(group.subTitle, updatedCard)}
@@ -161,3 +83,5 @@ export default function CardColumn() {
 
     );
 }
+
+
