@@ -7,40 +7,35 @@
         "title": "가나다",
         "content": "Content1",
         "author": "Author1",
-        "createdAt": "2023-10-01T12:00:00Z",
-        "order": 1
+        "createdAt": "2023-10-01T12:00:00Z"
       },
       {
         "id": "id2",
         "title": "라마다ㅣㅁ",
         "content": "Content1",
         "author": "Author1",
-        "createdAt": "2023-10-01T12:00:00Z",
-        "order": 1
+        "createdAt": "2023-10-01T12:00:00Z"
       },
       {
         "id": "id3",
         "title": "초도도옻",
         "content": "Content1",
         "author": "Author1",
-        "createdAt": "2023-10-01T12:00:00Z",
-        "order": 1
+        "createdAt": "2023-10-01T12:00:00Z"
       },
       {
         "id": "id4",
-        "title": "ㅅㅂ",
+        "title": "dkdkdk",
         "content": "Content1",
         "author": "Author1",
-        "createdAt": "2023-10-01T12:00:00Z",
-        "order": 1
+        "createdAt": "2023-10-01T12:00:00Z"
       },
       {
         "id": "id5",
-        "title": "ㅈㄴ",
+        "title": "asldfkjasldjf",
         "content": "Content1",
         "author": "Author1",
-        "createdAt": "2023-10-01T12:00:00Z",
-        "order": 1
+        "createdAt": "2023-10-01T12:00:00Z"
       }
 
     ]
@@ -53,8 +48,7 @@
         "title": "Title2",
         "content": "Content2",
         "author": "Author2",
-        "createdAt": "2023-10-01T12:10:00Z",
-        "order": 2
+        "createdAt": "2023-10-01T12:10:00Z"
       }
     ]
   }
