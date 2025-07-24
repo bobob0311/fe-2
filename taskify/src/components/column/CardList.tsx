@@ -23,6 +23,7 @@ export default function CardList(props: PropsState) {
                     ? <EditCard
                         title={item.title}
                         id={item.id}
+                        key={item.id}
                         content={item.content}
                         onEditCard={(updatedCard) => {
                             onEditCard(updatedCard);
