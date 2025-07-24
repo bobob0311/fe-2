@@ -6,11 +6,16 @@ import ShowCardContent from './ShowCardContent.tsx';
 import editIcon from '../../assets/icons/edit.svg';
 import closeIcon from '../../assets/icons/closed.svg';
 import type { CardDataType } from '../../types/cardDataType';
+import {type RefObject, useState} from "react";
 
 interface PropsState {
+    draggingCardRef : RefObject<CardDataType | null>;
+    draggedCardRef: RefObject<CardDataType | null>;
+    handleCardChange: () => void;
     cardData: CardDataType;
     onEdit: () => void;
     onRemove: () => void;
+    idx: number;
 }
 
 const CardWrapper = styled.div(({ theme }) => ({
@@ -24,6 +29,10 @@ const CardWrapper = styled.div(({ theme }) => ({
     borderRadius: theme.radius['medium'],
     backgroundColor: theme.semantic['surface-default'],
     boxShadow: theme.shadow.normal,
+
+    '&.dragging': {
+        opacity: 0.16,
+    }
 }));
 
 const ButtonWrapper = styled.div`
@@ -49,10 +58,28 @@ const Button = styled.button`
 `;
 
 export default function ShowCard(props: PropsState) {
-    const { cardData,onEdit, onRemove } = props;
+    const { draggingCardRef,draggedCardRef,handleCardChange, cardData,onEdit, onRemove,idx } = props;
+    const [isDragging, setIsDragging] = useState(false);
+
 
     return (
-        <CardWrapper>
+        <CardWrapper
+            draggable={true}
+            onDragStart={() => {
+                draggingCardRef.current = {...cardData} ;
+                setIsDragging(true);
+            }}
+
+            onDragEnter={()=> {
+                draggedCardRef.current = {...cardData};
+                handleCardChange(idx);
+            }}
+
+            onDragEnd={() => {
+                setIsDragging(false);
+            }}
+            className={isDragging ? 'dragging' : ''}
+        >
             <ShowCardContent {...cardData} />
             <ButtonWrapper>
                 <Button onClick={onEdit}>
