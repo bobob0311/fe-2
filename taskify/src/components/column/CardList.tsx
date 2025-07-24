@@ -6,7 +6,7 @@ import {EditCard} from "../card/ChangeCard.tsx";
 interface PropsState {
     draggingCardRef : RefObject<CardDataType | null>;
     draggedCardRef: RefObject<CardDataType | null>;
-    handleCardChange: () => void;
+    handleCardChange: (idx:number) => void;
     cardListData: CardDataType[];
     onRemove: (cardId: string) => void;
     onEditCard: (updatedCard:CardDataType) => void;
