@@ -18,7 +18,7 @@ const ColumnWrapper = styled.div`
 export default function CardColumn() {
     const {cardListData, setCardListData} = useFetchCardListData();
 
-    const [isAddCardColumnIndex, setIsAddCardColumnIndex] = useState<number | null>(null);
+    const [addCardColumnIndex, setAddCardColumnIndex] = useState<number | null>(null);
     const sourceCardRef = useRef<CardDataType | null>(null);
     const targetCardRef = useRef<CardDataType | null>(null);
 
@@ -40,7 +40,7 @@ export default function CardColumn() {
     const handleAddCard = (columnSubTitle: string, newCard: CardDataType) => {
         const addedCardListData = cardHandler.addCard(columnSubTitle, newCard, cardListData);
         setCardListData(addedCardListData);
-        setIsAddCardColumnIndex(null);
+        setAddCardColumnIndex(null);
     }
 
     const handleEditCard = (columnSubTitle: string, updatedCard: CardDataType) => {
@@ -49,7 +49,7 @@ export default function CardColumn() {
     }
 
     const addAddCard = (columnIndex: number) => {
-        setIsAddCardColumnIndex(columnIndex);
+        setAddCardColumnIndex(columnIndex);
     }
 
     if (cardListData == null) return <div>Loading...</div>;
@@ -63,10 +63,10 @@ export default function CardColumn() {
                         subTitle={group.subTitle}
                         length={group.items.length}
                     />
-                    {Boolean(isAddCardColumnIndex === idx) &&
+                    {Boolean(addCardColumnIndex === idx) &&
                         <AddCard
                             onAddCard={(newCard) => handleAddCard(group.subTitle, newCard)}
-                            onCancelCard={() => setIsAddCardColumnIndex(null)}
+                            onCancelCard={() => setAddCardColumnIndex(null)}
                         />
                     }
                     <CardList
