@@ -37,8 +37,8 @@ export default function CardList(props: PropsState) {
                     />
                     : <ShowCard
                         idx={idx}
-                        draggingCardRef={sourceCardRef}
-                        draggedCardRef={targetCardRef}
+                        sourceCardRef={sourceCardRef}
+                        targetCardRef={targetCardRef}
                         onChangeCard={onChangeCard}
                         cardData={item}
                         key={item.id}

@@ -6,8 +6,8 @@ import type { CardDataType } from '../../types/cardDataType';
 import {type RefObject, useState} from "react";
 
 interface PropsState {
-    draggingCardRef : RefObject<CardDataType | null>;
-    draggedCardRef: RefObject<CardDataType | null>;
+    sourceCardRef : RefObject<CardDataType | null>;
+    targetCardRef: RefObject<CardDataType | null>;
     cardData: CardDataType;
     onChangeCard: (idx:number) => void;
     onEdit: () => void;
@@ -55,7 +55,7 @@ const Button = styled.button`
 `;
 
 export default function ShowCard(props: PropsState) {
-    const { draggingCardRef,draggedCardRef,onChangeCard, cardData,onEdit, onRemove,idx } = props;
+    const { sourceCardRef,targetCardRef,onChangeCard, cardData,onEdit, onRemove,idx } = props;
     const [isDragging, setIsDragging] = useState(false);
 
 
@@ -63,12 +63,12 @@ export default function ShowCard(props: PropsState) {
         <CardWrapper
             draggable={true}
             onDragStart={() => {
-                draggingCardRef.current = {...cardData} ;
+                sourceCardRef.current = {...cardData} ;
                 setIsDragging(true);
             }}
 
             onDragEnter={()=> {
-                draggedCardRef.current = {...cardData};
+                targetCardRef.current = {...cardData};
                 onChangeCard(idx);
             }}
 
