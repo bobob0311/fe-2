@@ -1,9 +1,12 @@
 import type { CardDataType } from '../../types/cardDataType';
 import ShowCard from '../card/ShowCard.tsx';
-import {useState} from "react";
+import {type RefObject, useState} from "react";
 import {EditCard} from "../card/ChangeCard.tsx";
 
 interface PropsState {
+    draggingCardRef : RefObject<CardDataType | null>;
+    draggedCardRef: RefObject<CardDataType | null>;
+    handleCardChange: () => void;
     cardListData: CardDataType[];
     onRemove: (cardId: string) => void;
     onEditCard: (updatedCard:AddCardProps) => void;
@@ -18,12 +21,12 @@ interface AddCardProps {
 
 
 export default function CardList(props: PropsState) {
-    const { cardListData , onRemove, onEditCard } = props;
+    const { draggingCardRef,draggedCardRef,handleCardChange, cardListData , onRemove, onEditCard } = props;
     const [editCardId, setEditCardId] = useState<string | null>(null);
 
     return (
         <>
-            {cardListData.map((item: CardDataType) => (
+            {cardListData.map((item: CardDataType, idx:number) => (
                 editCardId == item.id
                     ? <EditCard
                         title={item.title}
@@ -36,6 +39,10 @@ export default function CardList(props: PropsState) {
                         onCancelBtnClick={()=> setEditCardId(null)}
                     />
                     :<ShowCard
+                        idx={idx}
+                        draggingCardRef={draggingCardRef}
+                        draggedCardRef={draggedCardRef}
+                        handleCardChange={handleCardChange}
                         cardData={item}
                         key={item.id}
                         onEdit={() => setEditCardId(item.id)}
