@@ -55,10 +55,6 @@ const Button = styled.button`
 export default function CardListHeader(props: PropsState) {
     const { subTitle, length, onAddClick } = props;
 
-    const handleAddItem = () => {
-        onAddClick();
-    }
-
     return (
         <Header>
             <Div>
@@ -67,7 +63,7 @@ export default function CardListHeader(props: PropsState) {
             </Div>
             <Div>
                 <Button>
-                    <img src={plusIcon} onClick={handleAddItem} alt='add Item button' />
+                    <img src={plusIcon} onClick={onAddClick} alt='add Item button' />
                 </Button>
                 <Button>
                     <img src={closeIcon} alt='delete Column button' />
