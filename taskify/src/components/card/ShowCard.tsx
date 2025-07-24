@@ -1,6 +1,3 @@
-// edit버튼, 삭제버튼, ShowCardContent를 불러옴
-
-// id, title, content, author를 props로 받아서 ShowCardContent에 전달함
 import styled from '@emotion/styled';
 import ShowCardContent from './ShowCardContent.tsx';
 import editIcon from '../../assets/icons/edit.svg';
@@ -11,8 +8,8 @@ import {type RefObject, useState} from "react";
 interface PropsState {
     draggingCardRef : RefObject<CardDataType | null>;
     draggedCardRef: RefObject<CardDataType | null>;
-    handleCardChange: () => void;
     cardData: CardDataType;
+    onChangeCard: (idx:number) => void;
     onEdit: () => void;
     onRemove: () => void;
     idx: number;
@@ -58,7 +55,7 @@ const Button = styled.button`
 `;
 
 export default function ShowCard(props: PropsState) {
-    const { draggingCardRef,draggedCardRef,handleCardChange, cardData,onEdit, onRemove,idx } = props;
+    const { draggingCardRef,draggedCardRef,onChangeCard, cardData,onEdit, onRemove,idx } = props;
     const [isDragging, setIsDragging] = useState(false);
 
 
@@ -72,7 +69,7 @@ export default function ShowCard(props: PropsState) {
 
             onDragEnter={()=> {
                 draggedCardRef.current = {...cardData};
-                handleCardChange(idx);
+                onChangeCard(idx);
             }}
 
             onDragEnd={() => {

@@ -1,45 +1,49 @@
-import type { CardDataType } from '../../types/cardDataType';
+import type {CardDataType} from '../../types/cardDataType';
 import ShowCard from '../card/ShowCard.tsx';
 import {type RefObject, useState} from "react";
 import {EditCard} from "../card/ChangeCard.tsx";
 
 interface PropsState {
-    draggingCardRef : RefObject<CardDataType | null>;
-    draggedCardRef: RefObject<CardDataType | null>;
-    handleCardChange: (idx:number) => void;
+    sourceCardRef: RefObject<CardDataType | null>;
+    targetCardRef: RefObject<CardDataType | null>;
+    onChangeCard: (idx: number) => void;
     cardListData: CardDataType[];
-    onRemove: (cardId: string) => void;
-    onEditCard: (updatedCard:CardDataType) => void;
+    onRemoveCard: (cardId: string) => void;
+    onEditCard: (updatedCard: CardDataType) => void;
 }
 
 export default function CardList(props: PropsState) {
-    const { draggingCardRef,draggedCardRef,handleCardChange, cardListData , onRemove, onEditCard } = props;
+    const {sourceCardRef, targetCardRef, onChangeCard, cardListData, onRemoveCard, onEditCard} = props;
     const [editCardId, setEditCardId] = useState<string | null>(null);
+
 
     return (
         <>
-            {cardListData.map((item: CardDataType, idx:number) => (
+            {cardListData.map((item: CardDataType, idx: number) => (
                 editCardId == item.id
                     ? <EditCard
-                        title={item.title}
-                        id={item.id}
+                        cardInfo={{
+                            id: item.id,
+                            title: item.title,
+                            content: item.content,
+                            author: item.author
+                        }}
                         key={item.id}
-                        content={item.content}
                         onEditCard={(updatedCard) => {
                             onEditCard(updatedCard);
                             setEditCardId(null);
                         }}
-                        onCancelBtnClick={()=> setEditCardId(null)}
+                        onCancelBtnClick={() => setEditCardId(null)}
                     />
-                    :<ShowCard
+                    : <ShowCard
                         idx={idx}
-                        draggingCardRef={draggingCardRef}
-                        draggedCardRef={draggedCardRef}
-                        handleCardChange={handleCardChange}
+                        draggingCardRef={sourceCardRef}
+                        draggedCardRef={targetCardRef}
+                        onChangeCard={onChangeCard}
                         cardData={item}
                         key={item.id}
                         onEdit={() => setEditCardId(item.id)}
-                        onRemove={() => onRemove(item.id)}
+                        onRemove={() => onRemoveCard(item.id)}
                     />
             ))}
         </>

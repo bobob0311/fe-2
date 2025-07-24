@@ -1,8 +1,7 @@
 import styled from '@emotion/styled';
-import { theme } from '../../theme/theme'; // ← .ts 확장자 생략
-import type { CardDataType } from '../../types/cardDataType';
+import {theme} from '../../theme/theme';
+import type {CardDataType} from '../../types/cardDataType';
 
-/** 글자 스타일 전용 props */
 interface TypographyProps {
     fontWeight: string | number;
     fontSize: string;
@@ -17,22 +16,20 @@ const CardContentWrapper = styled.div`
     justify-content: space-between;
 `;
 
-const H2 = styled.h2(({ theme }) => ({
+const H2 = styled.h2(({theme}) => ({
     ...theme.typography.displayBold14,
     color: theme.semantic['text-strong'],
 }));
 
 const Paragraph = styled.p<TypographyProps>`
     margin: 0; /* 기본 margin 제거 */
-    font-size: ${({ fontSize }) => fontSize};
-    font-weight: ${({ fontWeight }) => fontWeight};
-    line-height: ${({ lineHeight }) => lineHeight};
-    color: ${({ color }) => color};
+    font-size: ${({fontSize}) => fontSize};
+    font-weight: ${({fontWeight}) => fontWeight};
+    line-height: ${({lineHeight}) => lineHeight};
+    color: ${({color}) => color};
 `;
 
-// const { displayMedium14, displayMedium12 } = theme.typography;
-
-function ShowCardContent({ title, content, author }: CardDataType) {
+function ShowCardContent({title, content, author}: CardDataType) {
     return (
         <CardContentWrapper>
             <H2>{title}</H2>

@@ -5,7 +5,7 @@ import {useFetchCardListData} from "../../hooks/useFetchCardListData.ts";
 import {useRef, useState} from "react";
 import {AddCard} from "../card/ChangeCard.tsx";
 import type {CardDataType} from "../../types/cardDataType";
-import {cardHandler,getSourceCardIdx} from "./utils.ts";
+import {cardHandler, getSourceCardIdx} from "./utils.ts";
 
 
 const ColumnWrapper = styled.div`
@@ -19,21 +19,21 @@ export default function CardColumn() {
     const {cardListData, setCardListData} = useFetchCardListData();
 
     const [isAddCardColumnIndex, setIsAddCardColumnIndex] = useState<number | null>(null);
-    const draggingCardRef = useRef<CardDataType | null>(null);
+    const sourceCardRef = useRef<CardDataType | null>(null);
     const targetCardRef = useRef<CardDataType | null>(null);
 
-    const handleChangeCard = (targetIdx:number,targetSubTitle:string) => {
-        if(!draggingCardRef || !cardListData) return;
+    const handleChangeCard = (targetIdx: number, targetSubTitle: string) => {
+        if (!sourceCardRef || !cardListData) return;
 
-        const {sourceIdx, sourceSubTitle} = getSourceCardIdx(draggingCardRef,cardListData);
+        const {sourceIdx, sourceSubTitle} = getSourceCardIdx(sourceCardRef, cardListData);
 
         const newCardListData = cardHandler.changeCard(targetIdx, targetSubTitle, sourceIdx, sourceSubTitle, cardListData);
         targetCardRef.current = null;
         setCardListData(newCardListData);
     }
 
-    const handleRemoveCard = (columnSubTitle: string, cardId: string ) => {
-        const removedCard = cardHandler.removeCard(columnSubTitle,cardId,cardListData);
+    const handleRemoveCard = (columnSubTitle: string, cardId: string) => {
+        const removedCard = cardHandler.removeCard(columnSubTitle, cardId, cardListData);
         setCardListData(removedCard);
     }
 
@@ -52,29 +52,29 @@ export default function CardColumn() {
         setIsAddCardColumnIndex(columnIndex);
     }
 
-    if(cardListData == null) return <div>Loading...</div>;
+    if (cardListData == null) return <div>Loading...</div>;
 
     return (
         <ColumnWrapper>
-            {cardListData.map((group,idx) => (
+            {cardListData.map((group, idx) => (
                 <div key={group.subTitle}>
                     <CardListHeader
                         onAddClick={() => addAddCard(idx)}
                         subTitle={group.subTitle}
                         length={group.items.length}
                     />
-                    {Boolean(isAddCardColumnIndex == idx) &&
+                    {Boolean(isAddCardColumnIndex === idx) &&
                         <AddCard
-                            onAdd={(newCard)=> handleAddCard(group.subTitle, newCard)}
-                            onCardCancel={() => setIsAddCardColumnIndex(null)}
+                            onAddCard={(newCard) => handleAddCard(group.subTitle, newCard)}
+                            onCancelCard={() => setIsAddCardColumnIndex(null)}
                         />
                     }
                     <CardList
-                        draggingCardRef={draggingCardRef}
-                        draggedCardRef={targetCardRef}
-                        handleCardChange={(idx:number) => handleChangeCard(idx,group.subTitle)}
+                        sourceCardRef={sourceCardRef}
+                        targetCardRef={targetCardRef}
                         cardListData={group.items}
-                        onRemove={(cardId:string) => handleRemoveCard(group.subTitle, cardId)}
+                        onChangeCard={(idx: number) => handleChangeCard(idx, group.subTitle)}
+                        onRemoveCard={(cardId: string) => handleRemoveCard(group.subTitle, cardId)}
                         onEditCard={(updatedCard) => handleEditCard(group.subTitle, updatedCard)}
                     />
                 </div>
