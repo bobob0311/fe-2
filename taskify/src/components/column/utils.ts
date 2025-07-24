@@ -81,7 +81,7 @@ const changeCard = (targetIdx:number, targetSubTitle:string,sourceIdx:number, so
 
     const newCardListData:CardListDataType[] = JSON.parse(JSON.stringify(cardListData));
 
-    if( sourceSubTitle === targetSubTitle && sourceIdx === targetIdx || !newCardListData) return null;
+    if( sourceSubTitle === targetSubTitle && sourceIdx === targetIdx || !newCardListData) return newCardListData;
 
     if( sourceSubTitle === targetSubTitle) {
         const group = newCardListData.find(group => group.subTitle === targetSubTitle);
