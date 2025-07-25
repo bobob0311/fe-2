@@ -1,11 +1,13 @@
 import styled from '@emotion/styled';
 import plusIcon from '../../assets/icons/plus.svg';
 import closeIcon from '../../assets/icons/closed.svg';
+import {useState, type KeyboardEvent} from "react";
 
 interface PropsState {
     subTitle: string;
     length: number;
     onAddClick: () => void;
+    onChangeSubTitle: (newSubTitle: string) => void;
 }
 
 const Header = styled.div`
@@ -23,12 +25,18 @@ const Div = styled.div`
     align-items: center;
 `;
 
-const SubTitle = styled.h2(({ theme }) => ({
+const SubTitle = styled.h2(({theme}) => ({
     ...theme.typography.displayBold16,
     color: theme.semantic['text-bold'],
 }));
 
-const Counter = styled.span(({ theme }) => ({
+const SubTitleInput = styled.input(({theme}) => ({
+    ...theme.typography.displayBold16,
+    color: theme.semantic['text-bold'],
+    width: '100%',
+}));
+
+const Counter = styled.span(({theme}) => ({
     borderRadius: theme.radius['small'],
     border: `1px solid ${theme.semantic['border-default']}`,
     backgroundColor: theme.semantic['surface-default'],
@@ -47,28 +55,47 @@ const Button = styled.button`
     display: flex;
     justify-content: center;
     align-items: center;
+
     &:hover {
         cursor: pointer;
     }
 `;
 
+
 export default function CardListHeader(props: PropsState) {
-    const { subTitle, length, onAddClick } = props;
+    const {subTitle, length, onAddClick, onChangeSubTitle} = props;
+
+    const [isDoubleClicked, setIsDoubleClicked] = useState(false);
+
+    const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
+        if(e.key !== 'Enter') return;
+
+        const newSubTitle = e.currentTarget.value.trim();
+        onChangeSubTitle(newSubTitle);
+
+        setIsDoubleClicked(false);
+    }
 
     return (
         <Header>
             <Div>
-                <SubTitle>{subTitle}</SubTitle>
-                <Counter>{length}</Counter>
+                {isDoubleClicked
+                    ? <SubTitleInput defaultValue={subTitle} onKeyUp={handleKeyPress} />
+                    : <>
+                        <SubTitle onDoubleClick={() => setIsDoubleClicked(true)}>{subTitle}</SubTitle>
+                        <Counter>{length}</Counter>
+                    </>
+                }
             </Div>
             <Div>
                 <Button>
-                    <img src={plusIcon} onClick={onAddClick} alt='add Item button' />
+                    <img src={plusIcon} onClick={onAddClick} alt='add Item button'/>
                 </Button>
                 <Button>
-                    <img src={closeIcon} alt='delete Column button' />
+                    <img src={closeIcon} alt='delete Column button'/>
                 </Button>
             </Div>
         </Header>
-    );
+    )
+        ;
 }

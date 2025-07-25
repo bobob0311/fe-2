@@ -72,6 +72,14 @@ export default function CardColumn() {
         setAddCardColumnIndex(columnIndex);
     }
 
+    const changeSubTitle = (columnIdx: number, newSubTitle: string) => {
+        if (!cardListData) return;
+
+        const cardListDataCopy = JSON.parse(JSON.stringify(cardListData));
+        cardListDataCopy[columnIdx].subTitle = newSubTitle;
+        setCardListData(cardListDataCopy);
+    }
+
     if (cardListData == null) return <div>Loading...</div>;
 
     return (
@@ -82,6 +90,7 @@ export default function CardColumn() {
                         onAddClick={() => addAddCard(idx)}
                         subTitle={group.subTitle}
                         length={group.items.length}
+                        onChangeSubTitle={(newSubTitle: string) => changeSubTitle(idx, newSubTitle)}
                     />
                     {Boolean(addCardColumnIndex === idx) &&
                         <AddCard
