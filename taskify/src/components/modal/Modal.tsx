@@ -1,7 +1,7 @@
 import {createPortal} from "react-dom";
 import styled from '@emotion/styled';
 
-const ModalBackgroud = styled.div`
+const ModalBackground = styled.div`
     background-color: gray;
     opacity: 0.5;
     position: fixed;
@@ -87,7 +87,7 @@ export default function Modal(props: PropsState) {
     return (
         createPortal(
             <>
-                <ModalBackgroud onClick={onCancel}/>
+                <ModalBackground onClick={onCancel}/>
                 <ModalContent>
                     <H2>{message}</H2>
                     <ButtonWrapper>
