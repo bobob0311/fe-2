@@ -6,6 +6,7 @@ import {useRef, useState} from "react";
 import {AddCard} from "../card/ChangeCard.tsx";
 import type {CardDataType} from "../../types/cardDataType";
 import {cardHandler, getSourceCardIdx} from "./utils.ts";
+import plusIcon from '../../assets/icons/plus.svg';
 
 
 const ColumnWrapper = styled.div`
@@ -14,6 +15,25 @@ const ColumnWrapper = styled.div`
     padding: 10px;
 `;
 
+const AddButton = styled.button(({theme})=>({
+    width:'56px',
+    height: '56px',
+    borderRadius: theme.radius['round'],
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: theme.semantic['surface-brand'],
+    border: 'none',
+    boxShadow: theme.shadow.up,
+    cursor: 'pointer',
+    position: 'fixed',
+    bottom: '50px',
+    right: '50px',
+}))
+
+const Img = styled.img`
+    filter: invert(100%) contrast(1000%);
+`;
 
 export default function CardColumn() {
     const {cardListData, setCardListData} = useFetchCardListData();
@@ -79,6 +99,9 @@ export default function CardColumn() {
                     />
                 </div>
             ))}
+            <AddButton>
+                <Img src={plusIcon}/>
+            </AddButton>
         </ColumnWrapper>
 
     );
