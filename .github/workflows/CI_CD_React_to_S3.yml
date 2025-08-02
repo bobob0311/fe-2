@@ -1,24 +1,35 @@
-name: Build & Deploy React to S3
+name: Build & Deploy React to S3
+
 on:
   push:
     branches: [ main ]
 
 jobs:
   test-build-deploy:
-    runs-on: ubuntu‑latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # ⏰ 전체 Job이 10분을 초과하면 강제 종료
+
     steps:
-      - uses: actions/checkout@v4
-      - name: setup Node
+      - name: ⬇️ Checkout code
+        uses: actions/checkout@v4
+
+      - name: 🛠 Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: install & build
+
+      - name: 📦 Install dependencies and 🔨 Build
         run: |
+          echo "📦 Installing dependencies..."
           npm ci
+
+          echo "🔨 Building React app..."
           npm run build
-      - name: deploy to S3
+
+      - name: 🚀 Deploy to S3
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET }}
         run: |
-          aws s3 sync build/ s3://my‑react‑bucket --delete
+          echo "🚀 Uploading to S3..."
+          aws s3 sync build/ s3://softeer-fe2 --delete
