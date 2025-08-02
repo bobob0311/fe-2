@@ -69,7 +69,6 @@ export default function ShowCard(props: PropsState) {
                     sourceCardRef.current = {...cardData};
                     setIsDragging(true);
                 }}
-
                 onDragEnter={() => {
                     targetCardRef.current = {...cardData};
                     onChangeCard(idx);

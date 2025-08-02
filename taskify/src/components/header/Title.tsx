@@ -7,5 +7,5 @@ const H1 = styled.h1(({ theme }) => ({
 }));
 
 export default function Title() {
-    return <H1>TASKIFY</H1>;
+    return <H1>TASKIFY "S3 test from JS"</H1>;
 }

@@ -47,7 +47,7 @@ export default function CardColumn() {
 
         const {sourceIdx, sourceSubTitle} = getSourceCardIdx(sourceCardRef, cardListData);
 
-        const newCardListData = cardHandler.changeCard(targetIdx, targetSubTitle, sourceIdx, sourceSubTitle, cardListData);
+        const newCardListData = cardHandler.changeCard(targetIdx,targetSubTitle, sourceIdx, sourceSubTitle, cardListData);
         targetCardRef.current = null;
         setCardListData(newCardListData);
     }

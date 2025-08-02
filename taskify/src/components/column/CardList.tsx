@@ -16,7 +16,6 @@ export default function CardList(props: PropsState) {
     const {sourceCardRef, targetCardRef, onChangeCard, cardListData, onRemoveCard, onEditCard} = props;
     const [editCardId, setEditCardId] = useState<string | null>(null);
 
-
     return (
         <>
             {cardListData.map((item: CardDataType, idx: number) => (
