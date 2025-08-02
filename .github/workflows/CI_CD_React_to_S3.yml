@@ -19,6 +19,7 @@ jobs:
           node-version: 20
 
       - name: 📦 Install dependencies and 🔨 Build
+        working-directory: taskify
         run: |
           echo "📦 Installing dependencies..."
           npm ci
