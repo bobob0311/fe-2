@@ -7,7 +7,7 @@ on:
 jobs:
   test-build-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10  # ⏰ 전체 Job이 10분을 초과하면 강제 종료
+    timeout-minutes: 10
 
     steps:
       - name: ⬇️ Checkout code
