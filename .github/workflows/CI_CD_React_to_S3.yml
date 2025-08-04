@@ -34,4 +34,4 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
           echo "🚀 Uploading to S3..."
-          aws s3 sync dist/ s3://softeer-fe2 --delete
+          aws s3 sync dist/ s3://softeer-fe2 --delete --cache-control "max-age=0,no-cache,no-store,must-revalidate"
