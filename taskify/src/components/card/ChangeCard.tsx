@@ -1,21 +1,26 @@
 import styled from '@emotion/styled';
-import {useRef} from 'react';
-import type {CardDataType, CardInputProps} from "../../types/cardDataType";
+import { useRef } from 'react';
+import type { CardDataType, CardInputProps } from '../../types/cardDataType';
 
-interface ChangeCardProps{
+interface ChangeCardProps {
     cardInfo?: CardInputProps;
     isEdit: boolean;
-    summitHandler: (newCard: CardDataType) => void;
+    submitHandler: (newCard: CardDataType) => void;
     onCancelBtnClick: () => void;
 }
 
 interface EditCardProps {
-    cardInfo:CardInputProps
+    cardInfo: CardInputProps;
     onEditCard: (updatedCard: CardDataType) => void;
     onCancelBtnClick: () => void;
 }
 
-const CardWrapper = styled.div(({theme}) => ({
+interface AddCardProps {
+    onAddCard: (newCard: CardDataType) => void;
+    onCancelCard: () => void;
+}
+
+const CardWrapper = styled.div(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     width: '320px',
@@ -30,7 +35,8 @@ const CardWrapper = styled.div(({theme}) => ({
     marginBottom: '10px',
 }));
 
-const InputTitle = styled.input(({theme}) => `
+const InputTitle = styled.input(
+    ({ theme }) => `
   ${theme.typography.displayBold14};
   color: ${theme.semantic['text-strong']};
   width: 85%;
@@ -43,9 +49,10 @@ const InputTitle = styled.input(({theme}) => `
     font-weight: ${theme.typography.displayBold14.fontWeight};
     color: ${theme.semantic['text-strong']};
   }
-`);
+`,
+);
 
-const InputContent = styled.input(({theme}) => ({
+const InputContent = styled.input(({ theme }) => ({
     ...theme.typography.displayMedium14,
     color: theme.semantic['text-default'],
     width: '85%',
@@ -53,7 +60,7 @@ const InputContent = styled.input(({theme}) => ({
     border: 'none',
 }));
 
-const ButtonWrapper = styled.div(({theme}) => ({
+const ButtonWrapper = styled.div(({ theme }) => ({
     display: 'flex',
     gap: '10px',
     marginTop: '10px',
@@ -77,8 +84,12 @@ const ButtonWrapper = styled.div(({theme}) => ({
     },
 }));
 
-function ChangeCard(props: ChangeCardProps) {
-    const {cardInfo, isEdit, summitHandler, onCancelBtnClick} = props;
+function ChangeCard({
+    cardInfo,
+    isEdit,
+    submitHandler,
+    onCancelBtnClick,
+}: ChangeCardProps) {
     const titleRef = useRef<HTMLInputElement | null>(null);
     const contentRef = useRef<HTMLInputElement | null>(null);
 
@@ -88,15 +99,25 @@ function ChangeCard(props: ChangeCardProps) {
             title: titleRef.current?.value || '',
             content: contentRef.current?.value || '',
             author: 'web',
-        }
-        summitHandler(newCard);
-    }
+        };
+        submitHandler(newCard);
+    };
 
     // 수정 중인건지 추가중인건지
     return (
         <CardWrapper>
-            <InputTitle placeholder="제목을 입력하세요" type='text' defaultValue={cardInfo?.title} ref={titleRef}/>
-            <InputContent placeholder="내용을 입력하세요" type='text' defaultValue={cardInfo?.content} ref={contentRef}/>
+            <InputTitle
+                placeholder='제목을 입력하세요'
+                type='text'
+                defaultValue={cardInfo?.title}
+                ref={titleRef}
+            />
+            <InputContent
+                placeholder='내용을 입력하세요'
+                type='text'
+                defaultValue={cardInfo?.content}
+                ref={contentRef}
+            />
             <ButtonWrapper>
                 <button onClick={onCancelBtnClick}>취소</button>
                 <button onClick={submitNewCard}>
@@ -107,27 +128,27 @@ function ChangeCard(props: ChangeCardProps) {
     );
 }
 
-export function EditCard(props: EditCardProps) {
-    const {cardInfo, onEditCard, onCancelBtnClick} = props;
-
+export function EditCard({
+    cardInfo,
+    onEditCard,
+    onCancelBtnClick,
+}: EditCardProps) {
     return (
         <ChangeCard
             cardInfo={cardInfo}
             isEdit={true}
-            summitHandler={(updatedCard) => onEditCard(updatedCard)}
+            submitHandler={onEditCard}
             onCancelBtnClick={() => onCancelBtnClick()}
         />
     );
 }
 
-export function AddCard({onAddCard, onCancelCard}: {
-    onAddCard: (newCard: CardDataType) => void,
-    onCancelCard: () => void
-}) {
-
-    return <ChangeCard
-        isEdit={false}
-        summitHandler={(newCard: CardDataType) => onAddCard(newCard)}
-        onCancelBtnClick={() => onCancelCard()}
-    />;
+export function AddCard({ onAddCard, onCancelCard }: AddCardProps) {
+    return (
+        <ChangeCard
+            isEdit={false}
+            submitHandler={onAddCard}
+            onCancelBtnClick={() => onCancelCard()}
+        />
+    );
 }
