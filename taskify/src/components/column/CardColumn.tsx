@@ -5,8 +5,14 @@ import { useFetchCardListData } from '../../hooks/useFetchCardListData.ts';
 import { useRef, useState } from 'react';
 import { AddCard } from '../card/ChangeCard.tsx';
 import type { CardDataType } from '../../types/cardDataType';
-import { cardHandler, getSourceCardIdx } from './utils.ts';
 import plusIcon from '../../assets/icons/plus.svg';
+import {
+    addCard,
+    editCard,
+    removeCard,
+    moveCard,
+    findCardPositionById,
+} from './CardColumn.service.ts';
 
 const ColumnWrapper = styled.div`
     display: flex;
@@ -53,14 +59,14 @@ export default function CardColumn() {
     };
 
     const handleChangeCard = (targetIdx: number, targetSubTitle: string) => {
-        if (!sourceCardRef || !cardListData) return;
+        if (!sourceCardRef.current || !cardListData) return;
 
-        const { sourceIdx, sourceSubTitle } = getSourceCardIdx(
-            sourceCardRef,
+        const { sourceIdx, sourceSubTitle } = findCardPositionById(
+            sourceCardRef.current.id,
             cardListData,
         );
 
-        const newCardListData = cardHandler.changeCard(
+        const nextCardListData = moveCard(
             targetIdx,
             targetSubTitle,
             sourceIdx,
@@ -68,11 +74,11 @@ export default function CardColumn() {
             cardListData,
         );
         targetCardRef.current = null;
-        setCardListData(newCardListData);
+        setCardListData(nextCardListData);
     };
 
     const handleRemoveCard = (columnSubTitle: string, cardId: string) => {
-        const nextCardListData = cardHandler.removeCard(
+        const nextCardListData = removeCard(
             columnSubTitle,
             cardId,
             cardListData,
@@ -81,20 +87,16 @@ export default function CardColumn() {
     };
 
     const handleAddCard = (columnSubTitle: string, newCard: CardDataType) => {
-        const nextCardListData = cardHandler.addCard(
-            columnSubTitle,
-            newCard,
-            cardListData,
-        );
+        const nextCardListData = addCard(columnSubTitle, newCard, cardListData);
         setCardListData(nextCardListData);
-        setOpenedAddCardColumnIndex(null);
+        closeAddCard();
     };
 
     const handleEditCard = (
         columnSubTitle: string,
         updatedCard: CardDataType,
     ) => {
-        const nextCardListData = cardHandler.editCard(
+        const nextCardListData = editCard(
             columnSubTitle,
             updatedCard,
             cardListData,
