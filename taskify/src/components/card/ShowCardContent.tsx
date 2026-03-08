@@ -1,12 +1,5 @@
 import styled from '@emotion/styled';
-import {theme} from '../../theme/theme';
-import type {CardDataType} from '../../types/cardDataType';
-
-interface TypographyProps {
-    fontWeight: string | number;
-    fontSize: string;
-    lineHeight: string;
-}
+import type { CardDataType } from '../../types/cardDataType';
 
 const CardContentWrapper = styled.div`
     width: 252px;
@@ -16,33 +9,29 @@ const CardContentWrapper = styled.div`
     justify-content: space-between;
 `;
 
-const H2 = styled.h2(({theme}) => ({
+const Title = styled.h2(({ theme }) => ({
     ...theme.typography.displayBold14,
     color: theme.semantic['text-strong'],
 }));
 
-const Paragraph = styled.p<TypographyProps>`
-    margin: 0; /* 기본 margin 제거 */
-    font-size: ${({fontSize}) => fontSize};
-    font-weight: ${({fontWeight}) => fontWeight};
-    line-height: ${({lineHeight}) => lineHeight};
-    color: ${({color}) => color};
-`;
+const Description = styled.p(({ theme }) => ({
+    margin: 0,
+    ...theme.typography.displayMedium14,
+    color: theme.semantic['text-default'],
+}));
 
-function ShowCardContent({title, content, author}: CardDataType) {
+const AuthorText = styled.p(({ theme }) => ({
+    margin: 0,
+    ...theme.typography.displayMedium12,
+    color: theme.semantic['text-weak'],
+}));
+
+function ShowCardContent({ title, content, author }: CardDataType) {
     return (
         <CardContentWrapper>
-            <H2>{title}</H2>
-            <Paragraph
-                {...theme.typography.displayMedium14}
-                color={theme.semantic['text-default']}
-            >
-                {content}
-            </Paragraph>
-            <Paragraph
-                {...theme.typography.displayMedium12}
-                color={theme.semantic['text-weak']}
-            >{`author by ${author}`}</Paragraph>
+            <Title>{title}</Title>
+            <Description>{content}</Description>
+            <AuthorText>{`author by ${author}`}</AuthorText>
         </CardContentWrapper>
     );
 }
