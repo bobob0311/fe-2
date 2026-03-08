@@ -37,11 +37,20 @@ const Img = styled.img`
 export default function CardColumn() {
     const { cardListData, setCardListData } = useFetchCardListData();
 
-    const [addCardColumnIndex, setAddCardColumnIndex] = useState<number | null>(
-        null,
-    );
+    const [openedAddCardColumnIndex, setOpenedAddCardColumnIndex] = useState<
+        number | null
+    >(null);
+
     const sourceCardRef = useRef<CardDataType | null>(null);
     const targetCardRef = useRef<CardDataType | null>(null);
+
+    const openAddCard = (columnIndex: number) => {
+        setOpenedAddCardColumnIndex(columnIndex);
+    };
+
+    const closeAddCard = () => {
+        setOpenedAddCardColumnIndex(null);
+    };
 
     const handleChangeCard = (targetIdx: number, targetSubTitle: string) => {
         if (!sourceCardRef || !cardListData) return;
@@ -63,87 +72,88 @@ export default function CardColumn() {
     };
 
     const handleRemoveCard = (columnSubTitle: string, cardId: string) => {
-        const removedCard = cardHandler.removeCard(
+        const nextCardListData = cardHandler.removeCard(
             columnSubTitle,
             cardId,
             cardListData,
         );
-        setCardListData(removedCard);
+        setCardListData(nextCardListData);
     };
 
     const handleAddCard = (columnSubTitle: string, newCard: CardDataType) => {
-        const addedCardListData = cardHandler.addCard(
+        const nextCardListData = cardHandler.addCard(
             columnSubTitle,
             newCard,
             cardListData,
         );
-        setCardListData(addedCardListData);
-        setAddCardColumnIndex(null);
+        setCardListData(nextCardListData);
+        setOpenedAddCardColumnIndex(null);
     };
 
     const handleEditCard = (
         columnSubTitle: string,
         updatedCard: CardDataType,
     ) => {
-        const editedCardListData = cardHandler.editCard(
+        const nextCardListData = cardHandler.editCard(
             columnSubTitle,
             updatedCard,
             cardListData,
         );
-        setCardListData(editedCardListData);
+        setCardListData(nextCardListData);
     };
 
-    const addAddCard = (columnIndex: number) => {
-        setAddCardColumnIndex(columnIndex);
-    };
-
-    const changeSubTitle = (columnIdx: number, newSubTitle: string) => {
+    const handleChangeSubTitle = (columnIdx: number, newSubTitle: string) => {
         if (!cardListData) return;
 
-        const cardListDataCopy = JSON.parse(JSON.stringify(cardListData));
-        cardListDataCopy[columnIdx].subTitle = newSubTitle;
-        setCardListData(cardListDataCopy);
+        const nextCardListData = cardListData.map((column, idx) =>
+            idx === columnIdx ? { ...column, subTitle: newSubTitle } : column,
+        );
+        setCardListData(nextCardListData);
     };
 
     if (cardListData == null) return <div>Loading...</div>;
 
     return (
         <ColumnWrapper>
-            {cardListData.map((group, idx) => (
-                <div key={group.subTitle}>
-                    <CardListHeader
-                        onAddClick={() => addAddCard(idx)}
-                        subTitle={group.subTitle}
-                        length={group.items.length}
-                        onChangeSubTitle={(newSubTitle: string) =>
-                            changeSubTitle(idx, newSubTitle)
-                        }
-                    />
-                    {Boolean(addCardColumnIndex === idx) && (
-                        <AddCard
-                            onAddCard={(newCard) =>
-                                handleAddCard(group.subTitle, newCard)
+            {cardListData.map((group, idx) => {
+                const isAddCardOpen = openedAddCardColumnIndex === idx;
+
+                return (
+                    <div key={group.subTitle}>
+                        <CardListHeader
+                            onAddClick={() => openAddCard(idx)}
+                            subTitle={group.subTitle}
+                            length={group.items.length}
+                            onChangeSubTitle={(newSubTitle: string) =>
+                                handleChangeSubTitle(idx, newSubTitle)
                             }
-                            onCancel={() => setAddCardColumnIndex(null)}
                         />
-                    )}
-                    <CardList
-                        sourceCardRef={sourceCardRef}
-                        targetCardRef={targetCardRef}
-                        cardListData={group.items}
-                        onChangeCard={(idx: number) =>
-                            handleChangeCard(idx, group.subTitle)
-                        }
-                        onRemoveCard={(cardId: string) =>
-                            handleRemoveCard(group.subTitle, cardId)
-                        }
-                        onEditCard={(updatedCard) =>
-                            handleEditCard(group.subTitle, updatedCard)
-                        }
-                    />
-                </div>
-            ))}
-            <AddButton>
+                        {isAddCardOpen && (
+                            <AddCard
+                                onAddCard={(newCard) =>
+                                    handleAddCard(group.subTitle, newCard)
+                                }
+                                onCancel={closeAddCard}
+                            />
+                        )}
+                        <CardList
+                            sourceCardRef={sourceCardRef}
+                            targetCardRef={targetCardRef}
+                            cardListData={group.items}
+                            onChangeCard={(idx: number) =>
+                                handleChangeCard(idx, group.subTitle)
+                            }
+                            onRemoveCard={(cardId: string) =>
+                                handleRemoveCard(group.subTitle, cardId)
+                            }
+                            onEditCard={(updatedCard) =>
+                                handleEditCard(group.subTitle, updatedCard)
+                            }
+                        />
+                    </div>
+                );
+            })}
+            <AddButton type='button' aria-label='칼럼 추가'>
                 <Img src={plusIcon} />
             </AddButton>
         </ColumnWrapper>
