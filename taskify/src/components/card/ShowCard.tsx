@@ -77,6 +77,14 @@ export default function ShowCard({
             onChangeCard,
         });
 
+    const openRemoveModal = () => {
+        setIsShowModal(true);
+    };
+
+    const closeRemoveModal = () => {
+        setIsShowModal(false);
+    };
+
     return (
         <>
             <CardWrapper
@@ -95,7 +103,7 @@ export default function ShowCard({
                     >
                         <img src={editIcon} alt='수정' />
                     </Button>
-                    <Button onClick={() => setIsShowModal(true)}>
+                    <Button onClick={openRemoveModal}>
                         <img src={closeIcon} alt='' />
                     </Button>
                 </ButtonWrapper>
@@ -104,7 +112,7 @@ export default function ShowCard({
                 <Modal
                     message={REMOVE_MODAL_MESSAGE}
                     onRemove={onRemove}
-                    onCancel={() => setIsShowModal(false)}
+                    onCancel={closeRemoveModal}
                 />
             )}
         </>
