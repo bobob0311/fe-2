@@ -12,34 +12,32 @@ interface PropsState {
     onEditCard: (updatedCard: CardDataType) => void;
 }
 
-export default function CardList(props: PropsState) {
-    const {
-        sourceCardRef,
-        targetCardRef,
-        onChangeCard,
-        cardListData,
-        onRemoveCard,
-        onEditCard,
-    } = props;
+export default function CardList({
+    sourceCardRef,
+    targetCardRef,
+    onChangeCard,
+    cardListData,
+    onRemoveCard,
+    onEditCard,
+}: PropsState) {
     const [editCardId, setEditCardId] = useState<string | null>(null);
+
+    const startEditCard = (cardId: string) => setEditCardId(cardId);
+    const cancelEditCard = () => setEditCardId(null);
+    const submitEditCard = (updatedCard: CardDataType) => {
+        onEditCard(updatedCard);
+        setEditCardId(null);
+    };
 
     return (
         <>
             {cardListData.map((item: CardDataType, idx: number) =>
-                editCardId == item.id ? (
+                editCardId === item.id ? (
                     <EditCard
-                        cardInfo={{
-                            id: item.id,
-                            title: item.title,
-                            content: item.content,
-                            author: item.author,
-                        }}
+                        cardInfo={item}
                         key={item.id}
-                        onEditCard={(updatedCard) => {
-                            onEditCard(updatedCard);
-                            setEditCardId(null);
-                        }}
-                        onCancel={() => setEditCardId(null)}
+                        onEditCard={submitEditCard}
+                        onCancel={cancelEditCard}
                     />
                 ) : (
                     <ShowCard
@@ -49,7 +47,7 @@ export default function CardList(props: PropsState) {
                         onChangeCard={onChangeCard}
                         cardData={item}
                         key={item.id}
-                        onEdit={() => setEditCardId(item.id)}
+                        onEdit={() => startEditCard(item.id)}
                         onRemove={() => onRemoveCard(item.id)}
                     />
                 ),
