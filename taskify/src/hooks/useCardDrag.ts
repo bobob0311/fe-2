@@ -21,7 +21,8 @@ export default function useCardDrag({
         setIsDragging(true);
     };
 
-    const handleDragEnter = () => {
+    const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
+        e.stopPropagation();
         onChangeCard(idx);
     };
 

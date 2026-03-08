@@ -109,7 +109,6 @@ const moveCard = (
         if (!targetGroup) return cardListData;
 
         const [movedCard] = targetGroup.items.splice(sourceIdx, 1);
-        console.log(movedCard);
         if (!movedCard) return nextCardListData;
 
         targetGroup.items.splice(targetIdx, 0, movedCard);
@@ -129,7 +128,10 @@ const moveCard = (
         const [movedCard] = sourceGroup.items.splice(sourceIdx, 1);
         if (!movedCard) return nextCardListData;
 
-        targetGroup.items.splice(targetIdx, 0, movedCard);
+        const insertIdx =
+            targetIdx === -1 ? targetGroup.items.length : targetIdx;
+
+        targetGroup.items.splice(insertIdx, 0, movedCard);
 
         return nextCardListData;
     }

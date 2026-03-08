@@ -88,7 +88,7 @@ export default function ShowCard({
                 draggable={true}
                 $isDragging={isDragging}
                 onDragStart={handleDragStart}
-                onDragEnter={handleDragEnter}
+                onDragEnter={(e) => handleDragEnter(e)}
                 onDragEnd={handleDragEnd}
             >
                 <ShowCardContent {...cardData} />

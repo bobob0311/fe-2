@@ -60,7 +60,10 @@ export default function CardColumn() {
                 const isAddCardOpen = openedAddCardColumnIndex === idx;
 
                 return (
-                    <div key={group.subTitle}>
+                    <div
+                        key={group.subTitle}
+                        onDragEnter={() => handleChangeCard(-1, group.subTitle)}
+                    >
                         <CardListHeader
                             onAddClick={() => openAddCard(idx)}
                             subTitle={group.subTitle}
