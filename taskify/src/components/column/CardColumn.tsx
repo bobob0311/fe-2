@@ -41,8 +41,7 @@ export default function CardColumn() {
     const { openedAddCardColumnIndex, openAddCard, closeAddCard } =
         useAddCardState();
     const {
-        sourceCardRef,
-        targetCardRef,
+        draggedCardIdRef,
         handleChangeCard,
         handleRemoveCard,
         handleAddCard,
@@ -80,8 +79,7 @@ export default function CardColumn() {
                             />
                         )}
                         <CardList
-                            sourceCardRef={sourceCardRef}
-                            targetCardRef={targetCardRef}
+                            draggedCardIdRef={draggedCardIdRef}
                             cardListData={group.items}
                             onChangeCard={(idx: number) =>
                                 handleChangeCard(idx, group.subTitle)

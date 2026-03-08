@@ -4,8 +4,7 @@ import { type RefObject, useState } from 'react';
 import { EditCard } from '../card/ChangeCard.tsx';
 
 interface PropsState {
-    sourceCardRef: RefObject<CardDataType | null>;
-    targetCardRef: RefObject<CardDataType | null>;
+    draggedCardIdRef: RefObject<string | null>;
     onChangeCard: (idx: number) => void;
     cardListData: CardDataType[];
     onRemoveCard: (cardId: string) => void;
@@ -13,8 +12,7 @@ interface PropsState {
 }
 
 export default function CardList({
-    sourceCardRef,
-    targetCardRef,
+    draggedCardIdRef,
     onChangeCard,
     cardListData,
     onRemoveCard,
@@ -42,8 +40,7 @@ export default function CardList({
                 ) : (
                     <ShowCard
                         idx={idx}
-                        sourceCardRef={sourceCardRef}
-                        targetCardRef={targetCardRef}
+                        draggedCardIdRef={draggedCardIdRef}
                         onChangeCard={onChangeCard}
                         cardData={item}
                         key={item.id}

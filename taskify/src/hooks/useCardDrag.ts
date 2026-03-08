@@ -2,16 +2,14 @@ import { useState, type RefObject } from 'react';
 import type { CardDataType } from '../types/cardDataType';
 
 interface UseCardDragParams {
-    sourceCardRef: RefObject<CardDataType | null>;
-    targetCardRef: RefObject<CardDataType | null>;
+    draggedCardIdRef: RefObject<string | null>;
     cardData: CardDataType;
     idx: number;
     onChangeCard: (idx: number) => void;
 }
 
 export default function useCardDrag({
-    sourceCardRef,
-    targetCardRef,
+    draggedCardIdRef,
     cardData,
     idx,
     onChangeCard,
@@ -19,18 +17,17 @@ export default function useCardDrag({
     const [isDragging, setIsDragging] = useState(false);
 
     const handleDragStart = () => {
-        sourceCardRef.current = { ...cardData };
+        draggedCardIdRef.current = cardData.id;
         setIsDragging(true);
     };
 
     const handleDragEnter = () => {
-        targetCardRef.current = { ...cardData };
         onChangeCard(idx);
     };
 
     const handleDragEnd = () => {
         setIsDragging(false);
-        sourceCardRef.current = null;
+        draggedCardIdRef.current = null;
     };
 
     return {

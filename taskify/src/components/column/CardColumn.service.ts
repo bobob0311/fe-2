@@ -97,32 +97,42 @@ const moveCard = (
     sourceSubTitle: string,
     cardListData: CardListDataType[],
 ) => {
-    if (sourceIdx === -1) return cardListData;
+    const nextCardListData = cardListData.map((group) => ({
+        ...group,
+        items: [...group.items],
+    }));
 
-    const nextCardListData = cardListData;
+    if (targetSubTitle === sourceSubTitle) {
+        const targetGroup = nextCardListData.find(
+            (group) => group.subTitle === targetSubTitle,
+        );
+        if (!targetGroup) return cardListData;
 
-    if (sourceSubTitle === targetSubTitle && sourceIdx === targetIdx) {
+        const [movedCard] = targetGroup.items.splice(sourceIdx, 1);
+        console.log(movedCard);
+        if (!movedCard) return nextCardListData;
+
+        targetGroup.items.splice(targetIdx, 0, movedCard);
+
+        return nextCardListData;
+    } else {
+        const sourceGroup = nextCardListData.find(
+            (group) => group.subTitle === sourceSubTitle,
+        );
+
+        const targetGroup = nextCardListData.find(
+            (group) => group.subTitle === targetSubTitle,
+        );
+
+        if (!sourceGroup || !targetGroup) return nextCardListData;
+
+        const [movedCard] = sourceGroup.items.splice(sourceIdx, 1);
+        if (!movedCard) return nextCardListData;
+
+        targetGroup.items.splice(targetIdx, 0, movedCard);
+
         return nextCardListData;
     }
-
-    if (sourceSubTitle !== targetSubTitle) {
-        return nextCardListData;
-    }
-
-    const targetGroup = nextCardListData.find(
-        (group) => group.subTitle === targetSubTitle,
-    );
-
-    if (!targetGroup) return nextCardListData;
-
-    const [movedCard] = targetGroup.items.splice(sourceIdx, 1);
-
-    if (!movedCard) return nextCardListData;
-
-    const insertIndex = sourceIdx < targetIdx ? targetIdx : targetIdx;
-    targetGroup.items.splice(insertIndex, 0, movedCard);
-
-    return nextCardListData;
 };
 
 export { addCard, editCard, removeCard, moveCard, findCardPositionById };

@@ -17,16 +17,20 @@ export default function useCardColumnActions({
     cardListData,
     setCardListData,
 }: UseCardColumnActionsParams) {
-    const sourceCardRef = useRef<CardDataType | null>(null);
-    const targetCardRef = useRef<CardDataType | null>(null);
+    const draggedCardIdRef = useRef<string | null>(null);
 
     const handleChangeCard = (targetIdx: number, targetSubTitle: string) => {
-        if (!cardListData || !sourceCardRef.current) return;
+        if (!cardListData || !draggedCardIdRef.current) return;
 
         const { sourceIdx, sourceSubTitle } = findCardPositionById(
-            sourceCardRef.current.id,
+            draggedCardIdRef.current,
             cardListData,
         );
+
+        if (sourceIdx === -1) return;
+
+        if (targetIdx === sourceIdx && sourceSubTitle === targetSubTitle)
+            return;
 
         const nextCardListData = moveCard(
             targetIdx,
@@ -36,7 +40,6 @@ export default function useCardColumnActions({
             cardListData,
         );
 
-        targetCardRef.current = null;
         setCardListData(nextCardListData);
     };
 
@@ -82,8 +85,7 @@ export default function useCardColumnActions({
     };
 
     return {
-        sourceCardRef,
-        targetCardRef,
+        draggedCardIdRef,
         handleChangeCard,
         handleRemoveCard,
         handleAddCard,

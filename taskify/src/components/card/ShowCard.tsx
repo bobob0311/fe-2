@@ -8,8 +8,7 @@ import Modal from '../modal/Modal.tsx';
 import useCardDrag from '../../hooks/useCardDrag.ts';
 
 interface PropsState {
-    sourceCardRef: RefObject<CardDataType | null>;
-    targetCardRef: RefObject<CardDataType | null>;
+    draggedCardIdRef: RefObject<string | null>;
     cardData: CardDataType;
     onChangeCard: (idx: number) => void;
     onEdit: () => void;
@@ -58,8 +57,7 @@ const Button = styled.button`
 const REMOVE_MODAL_MESSAGE = '선택한 카드를 삭제할까요?';
 
 export default function ShowCard({
-    sourceCardRef,
-    targetCardRef,
+    draggedCardIdRef,
     onChangeCard,
     cardData,
     onEdit,
@@ -70,8 +68,7 @@ export default function ShowCard({
 
     const { isDragging, handleDragStart, handleDragEnter, handleDragEnd } =
         useCardDrag({
-            sourceCardRef,
-            targetCardRef,
+            draggedCardIdRef,
             cardData,
             idx,
             onChangeCard,
