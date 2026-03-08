@@ -1,7 +1,7 @@
-import type {CardDataType} from '../../types/cardDataType';
+import type { CardDataType } from '../../types/cardDataType';
 import ShowCard from '../card/ShowCard.tsx';
-import {type RefObject, useState} from "react";
-import {EditCard} from "../card/ChangeCard.tsx";
+import { type RefObject, useState } from 'react';
+import { EditCard } from '../card/ChangeCard.tsx';
 
 interface PropsState {
     sourceCardRef: RefObject<CardDataType | null>;
@@ -13,28 +13,36 @@ interface PropsState {
 }
 
 export default function CardList(props: PropsState) {
-    const {sourceCardRef, targetCardRef, onChangeCard, cardListData, onRemoveCard, onEditCard} = props;
+    const {
+        sourceCardRef,
+        targetCardRef,
+        onChangeCard,
+        cardListData,
+        onRemoveCard,
+        onEditCard,
+    } = props;
     const [editCardId, setEditCardId] = useState<string | null>(null);
 
     return (
         <>
-            {cardListData.map((item: CardDataType, idx: number) => (
-                editCardId == item.id
-                    ? <EditCard
+            {cardListData.map((item: CardDataType, idx: number) =>
+                editCardId == item.id ? (
+                    <EditCard
                         cardInfo={{
                             id: item.id,
                             title: item.title,
                             content: item.content,
-                            author: item.author
+                            author: item.author,
                         }}
                         key={item.id}
                         onEditCard={(updatedCard) => {
                             onEditCard(updatedCard);
                             setEditCardId(null);
                         }}
-                        onCancelBtnClick={() => setEditCardId(null)}
+                        onCancel={() => setEditCardId(null)}
                     />
-                    : <ShowCard
+                ) : (
+                    <ShowCard
                         idx={idx}
                         sourceCardRef={sourceCardRef}
                         targetCardRef={targetCardRef}
@@ -44,7 +52,8 @@ export default function CardList(props: PropsState) {
                         onEdit={() => setEditCardId(item.id)}
                         onRemove={() => onRemoveCard(item.id)}
                     />
-            ))}
+                ),
+            )}
         </>
     );
 }

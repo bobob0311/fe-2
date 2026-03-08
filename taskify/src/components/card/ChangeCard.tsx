@@ -2,22 +2,24 @@ import styled from '@emotion/styled';
 import { useRef } from 'react';
 import type { CardDataType, CardInputProps } from '../../types/cardDataType';
 
+type ChangeCardMode = 'add' | 'edit';
+
 interface ChangeCardProps {
     cardInfo?: CardInputProps;
-    isEdit: boolean;
+    mode: ChangeCardMode;
     submitHandler: (newCard: CardDataType) => void;
-    onCancelBtnClick: () => void;
+    onClose: () => void;
 }
 
 interface EditCardProps {
     cardInfo: CardInputProps;
     onEditCard: (updatedCard: CardDataType) => void;
-    onCancelBtnClick: () => void;
+    onCancel: () => void;
 }
 
 interface AddCardProps {
     onAddCard: (newCard: CardDataType) => void;
-    onCancelCard: () => void;
+    onCancel: () => void;
 }
 
 const CardWrapper = styled.div(({ theme }) => ({
@@ -86,24 +88,36 @@ const ButtonWrapper = styled.div(({ theme }) => ({
 
 function ChangeCard({
     cardInfo,
-    isEdit,
+    mode,
     submitHandler,
-    onCancelBtnClick,
+    onClose,
 }: ChangeCardProps) {
     const titleRef = useRef<HTMLInputElement | null>(null);
     const contentRef = useRef<HTMLInputElement | null>(null);
 
-    const submitNewCard = () => {
-        const newCard = {
+    const buildCardData = (): CardDataType | null => {
+        const title = titleRef.current?.value.trim() ?? '';
+        const content = contentRef.current?.value.trim() ?? '';
+
+        if (!title) return null;
+
+        return {
             id: cardInfo?.id || crypto.randomUUID(),
-            title: titleRef.current?.value.trim() ?? '',
-            content: contentRef.current?.value || '',
-            author: 'web',
+            title,
+            content,
+            author: cardInfo?.author ?? 'web',
         };
-        submitHandler(newCard);
     };
 
-    // 수정 중인건지 추가중인건지
+    const handleSubmit = () => {
+        const newCardData = buildCardData();
+        if (!newCardData) return;
+
+        submitHandler(newCardData);
+    };
+
+    const sumitLabel = mode === 'edit' ? '저장' : '등록';
+
     return (
         <CardWrapper>
             <InputTitle
@@ -119,36 +133,30 @@ function ChangeCard({
                 ref={contentRef}
             />
             <ButtonWrapper>
-                <button onClick={onCancelBtnClick}>취소</button>
-                <button onClick={submitNewCard}>
-                    {isEdit ? '저장' : '등록'}
-                </button>
+                <button onClick={onClose}>취소</button>
+                <button onClick={handleSubmit}>{sumitLabel}</button>
             </ButtonWrapper>
         </CardWrapper>
     );
 }
 
-export function EditCard({
-    cardInfo,
-    onEditCard,
-    onCancelBtnClick,
-}: EditCardProps) {
+export function EditCard({ cardInfo, onEditCard, onCancel }: EditCardProps) {
     return (
         <ChangeCard
             cardInfo={cardInfo}
-            isEdit={true}
+            mode='edit'
             submitHandler={onEditCard}
-            onCancelBtnClick={() => onCancelBtnClick()}
+            onClose={() => onCancel()}
         />
     );
 }
 
-export function AddCard({ onAddCard, onCancelCard }: AddCardProps) {
+export function AddCard({ onAddCard, onCancel }: AddCardProps) {
     return (
         <ChangeCard
-            isEdit={false}
+            mode='add'
             submitHandler={onAddCard}
-            onCancelBtnClick={() => onCancelCard()}
+            onClose={() => onCancel()}
         />
     );
 }
