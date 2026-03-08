@@ -96,7 +96,7 @@ function ChangeCard({
     const submitNewCard = () => {
         const newCard = {
             id: cardInfo?.id || crypto.randomUUID(),
-            title: titleRef.current?.value || '',
+            title: titleRef.current?.value.trim() ?? '',
             content: contentRef.current?.value || '',
             author: 'web',
         };
