@@ -10,11 +10,15 @@ const Button = styled.button(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radius['small'],
+
+    '&:hover': {
+        cursor: 'pointer',
+    },
 }));
 
 export function HistoryButton() {
     return (
-        <Button>
+        <Button aria-label='history'>
             <img src={historyIcon} alt='기록 버튼' />
         </Button>
     );
