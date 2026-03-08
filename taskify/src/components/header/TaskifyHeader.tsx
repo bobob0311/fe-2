@@ -15,7 +15,7 @@ const Header = styled.header`
 export default function TaskifyHeader() {
     return (
         <Header>
-            <Title />
+            <Title msg='TASKIFY' />
             <HistoryButton />
         </Header>
     );
