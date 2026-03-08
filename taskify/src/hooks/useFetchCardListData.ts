@@ -1,13 +1,11 @@
-// useFetchUsers.js
 import { useState, useEffect } from 'react';
-import {getCardDatas} from "../services/cardDataAPIs.ts";
+import { getCardDatas } from '../services/cardDataAPIs.ts';
 import type { CardListDataType } from '../types/cardDataType.ts';
 
-export function useFetchCardListData() {
+export default function useFetchCardListData() {
     const [cardListData, setCardListData] = useState<CardListDataType[] | null>(
         null,
     );
-
 
     const getData = async () => {
         try {
@@ -19,7 +17,7 @@ export function useFetchCardListData() {
     };
 
     useEffect(() => {
-        getData()
+        getData();
     }, []);
 
     return { cardListData, setCardListData };
