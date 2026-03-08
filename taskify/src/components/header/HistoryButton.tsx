@@ -10,9 +10,10 @@ const Button = styled.button(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radius['small'],
+    cursor: 'pointer',
 
     '&:hover': {
-        cursor: 'pointer',
+        backgroundColor: theme.semantic['surface-alt'],
     },
 }));
 
