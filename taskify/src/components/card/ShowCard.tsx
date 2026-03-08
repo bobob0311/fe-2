@@ -2,9 +2,9 @@ import styled from '@emotion/styled';
 import ShowCardContent from './ShowCardContent.tsx';
 import editIcon from '../../assets/icons/edit.svg';
 import closeIcon from '../../assets/icons/closed.svg';
-import type {CardDataType} from '../../types/cardDataType';
-import {type RefObject, useState} from "react";
-import Modal from "../modal/Modal.tsx";
+import type { CardDataType } from '../../types/cardDataType';
+import { type RefObject, useState } from 'react';
+import Modal from '../modal/Modal.tsx';
 
 interface PropsState {
     sourceCardRef: RefObject<CardDataType | null>;
@@ -16,7 +16,7 @@ interface PropsState {
     idx: number;
 }
 
-const CardWrapper = styled.div(({theme}) => ({
+const CardWrapper = styled.div(({ theme }) => ({
     width: '290px',
     height: '66px',
     padding: '15px',
@@ -30,7 +30,7 @@ const CardWrapper = styled.div(({theme}) => ({
 
     '&.dragging': {
         opacity: 0.16,
-    }
+    },
 }));
 
 const ButtonWrapper = styled.div`
@@ -55,25 +55,33 @@ const Button = styled.button`
     }
 `;
 
+const REMOVE_MODAL_MESSAGE = '선택한 카드를 삭제할까요?';
+
 export default function ShowCard(props: PropsState) {
-    const {sourceCardRef, targetCardRef, onChangeCard, cardData, onEdit, onRemove, idx} = props;
+    const {
+        sourceCardRef,
+        targetCardRef,
+        onChangeCard,
+        cardData,
+        onEdit,
+        onRemove,
+        idx,
+    } = props;
     const [isDragging, setIsDragging] = useState(false);
     const [isShowModal, setIsShowModal] = useState(false);
-    const modalMessage = '선택한 카드를 삭제할까요?';
 
     return (
         <>
             <CardWrapper
                 draggable={true}
                 onDragStart={() => {
-                    sourceCardRef.current = {...cardData};
+                    sourceCardRef.current = { ...cardData };
                     setIsDragging(true);
                 }}
                 onDragEnter={() => {
-                    targetCardRef.current = {...cardData};
+                    targetCardRef.current = { ...cardData };
                     onChangeCard(idx);
                 }}
-
                 onDragEnd={() => {
                     setIsDragging(false);
                     sourceCardRef.current = null;
@@ -83,20 +91,20 @@ export default function ShowCard(props: PropsState) {
                 <ShowCardContent {...cardData} />
                 <ButtonWrapper>
                     <Button onClick={onEdit}>
-                        <img src={editIcon} alt=''/>
+                        <img src={editIcon} alt='' />
                     </Button>
                     <Button onClick={() => setIsShowModal(true)}>
-                        <img src={closeIcon} alt=''/>
+                        <img src={closeIcon} alt='' />
                     </Button>
                 </ButtonWrapper>
             </CardWrapper>
-            {isShowModal &&
+            {isShowModal && (
                 <Modal
-                    message={modalMessage}
+                    message={REMOVE_MODAL_MESSAGE}
                     onRemove={onRemove}
                     onCancel={() => setIsShowModal(false)}
                 />
-            }
+            )}
         </>
     );
 }
