@@ -61,33 +61,40 @@ const Button = styled.button`
     }
 `;
 
-export default function CardListHeader(props: PropsState) {
-    const { subTitle, length, onAddClick, onChangeSubTitle } = props;
+export default function CardListHeader({
+    subTitle,
+    length,
+    onAddClick,
+    onChangeSubTitle,
+}: PropsState) {
+    const [isEditing, setIsEditing] = useState(false);
 
-    const [isDoubleClicked, setIsDoubleClicked] = useState(false);
+    const submitSubTitle = (value: string) => {
+        const newSubTitle = value.trim();
+
+        onChangeSubTitle(newSubTitle);
+        setIsEditing(false);
+    };
 
     const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key !== 'Enter') return;
+        if (e.key == 'Enter') submitSubTitle(e.currentTarget.value);
 
-        const newSubTitle = e.currentTarget.value.trim();
-        onChangeSubTitle(newSubTitle);
-
-        setIsDoubleClicked(false);
+        if (e.key == 'Escape') setIsEditing(false);
     };
 
     return (
         <Header>
             <Div>
-                {isDoubleClicked ? (
+                {isEditing ? (
                     <SubTitleInput
                         defaultValue={subTitle}
+                        autoFocus
                         onKeyUp={handleKeyPress}
+                        onBlur={(e) => submitSubTitle(e.currentTarget.value)}
                     />
                 ) : (
                     <>
-                        <SubTitle
-                            onDoubleClick={() => setIsDoubleClicked(true)}
-                        >
+                        <SubTitle onDoubleClick={() => setIsEditing(true)}>
                             {subTitle}
                         </SubTitle>
                         <Counter>{length}</Counter>
@@ -95,12 +102,8 @@ export default function CardListHeader(props: PropsState) {
                 )}
             </Div>
             <Div>
-                <Button>
-                    <img
-                        src={plusIcon}
-                        onClick={onAddClick}
-                        alt='add Item button'
-                    />
+                <Button aria-label='카드 추가' onClick={onAddClick}>
+                    <img src={plusIcon} alt='add Item button' />
                 </Button>
                 <Button>
                     <img src={closeIcon} alt='delete Column button' />
