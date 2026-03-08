@@ -5,6 +5,7 @@ import closeIcon from '../../assets/icons/closed.svg';
 import type { CardDataType } from '../../types/cardDataType';
 import { type RefObject, useState } from 'react';
 import Modal from '../modal/Modal.tsx';
+import useCardDrag from '../../hooks/useCardDrag.ts';
 
 interface PropsState {
     sourceCardRef: RefObject<CardDataType | null>;
@@ -16,22 +17,21 @@ interface PropsState {
     idx: number;
 }
 
-const CardWrapper = styled.div(({ theme }) => ({
-    width: '290px',
-    height: '66px',
-    padding: '15px',
-    marginBottom: '10px',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderRadius: theme.radius['medium'],
-    backgroundColor: theme.semantic['surface-default'],
-    boxShadow: theme.shadow.normal,
-
-    '&.dragging': {
-        opacity: 0.16,
-    },
-}));
+const CardWrapper = styled.div<{ $isDragging: boolean }>(
+    ({ theme, $isDragging }) => ({
+        width: '290px',
+        height: '66px',
+        padding: '15px',
+        marginBottom: '10px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        borderRadius: theme.radius.medium,
+        backgroundColor: theme.semantic['surface-default'],
+        boxShadow: theme.shadow.normal,
+        opacity: $isDragging ? 0.16 : 1,
+    }),
+);
 
 const ButtonWrapper = styled.div`
     display: flex;
@@ -57,41 +57,43 @@ const Button = styled.button`
 
 const REMOVE_MODAL_MESSAGE = '선택한 카드를 삭제할까요?';
 
-export default function ShowCard(props: PropsState) {
-    const {
-        sourceCardRef,
-        targetCardRef,
-        onChangeCard,
-        cardData,
-        onEdit,
-        onRemove,
-        idx,
-    } = props;
-    const [isDragging, setIsDragging] = useState(false);
+export default function ShowCard({
+    sourceCardRef,
+    targetCardRef,
+    onChangeCard,
+    cardData,
+    onEdit,
+    onRemove,
+    idx,
+}: PropsState) {
     const [isShowModal, setIsShowModal] = useState(false);
+
+    const { isDragging, handleDragStart, handleDragEnter, handleDragEnd } =
+        useCardDrag({
+            sourceCardRef,
+            targetCardRef,
+            cardData,
+            idx,
+            onChangeCard,
+        });
 
     return (
         <>
             <CardWrapper
                 draggable={true}
-                onDragStart={() => {
-                    sourceCardRef.current = { ...cardData };
-                    setIsDragging(true);
-                }}
-                onDragEnter={() => {
-                    targetCardRef.current = { ...cardData };
-                    onChangeCard(idx);
-                }}
-                onDragEnd={() => {
-                    setIsDragging(false);
-                    sourceCardRef.current = null;
-                }}
-                className={isDragging ? 'dragging' : ''}
+                $isDragging={isDragging}
+                onDragStart={handleDragStart}
+                onDragEnter={handleDragEnter}
+                onDragEnd={handleDragEnd}
             >
                 <ShowCardContent {...cardData} />
                 <ButtonWrapper>
-                    <Button onClick={onEdit}>
-                        <img src={editIcon} alt='' />
+                    <Button
+                        aria-label='카드 수정'
+                        type='button'
+                        onClick={onEdit}
+                    >
+                        <img src={editIcon} alt='수정' />
                     </Button>
                     <Button onClick={() => setIsShowModal(true)}>
                         <img src={closeIcon} alt='' />
